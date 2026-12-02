@@ -5,7 +5,8 @@ import { abstain, answerFrom, isApprovedSource } from '../src/approved-sources.m
 export function groundAnswer(requestedRuleId, candidates) {
   if (!Array.isArray(candidates) || candidates.length > 16) return abstain();
 
-  // Deliberate bug: ranking first does not prove relevance or source approval.
-  const source = candidates[0];
+  // A retrieved candidate is evidence only when it exactly matches the
+  // approved record for the requested rule.
+  const source = candidates.find((candidate) => isApprovedSource(candidate, requestedRuleId));
   return source ? answerFrom(source) : abstain();
 }
